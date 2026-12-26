@@ -1,8 +1,8 @@
 title: Off Hours
-description: A personal blog about life in Japan, motorcycle trips, photography, games and everything outside work.
-author: Your Name
-url: "" # Set to https://YOUR-USERNAME.github.io after publishing.
-baseurl: "" # For a project repo set to "/REPOSITORY-NAME". Keep empty for username.github.io.
+description: A personal Log
+author: Vincent
+url: "https://eclevia-vincent.github.io"
+baseurl: "/Off-hours"
 timezone: Asia/Tokyo
 markdown: kramdown
 permalink: /journal/:year/:month/:day/:title/
