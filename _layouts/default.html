@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151916">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><span>{{ site.title | escape }}</span></a>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ '/journal/' | relative_url }}"{% if page.url contains '/journal/' %} aria-current="page"{% endif %}>Journal</a>
+        <a href="{{ '/categories/' | relative_url }}"{% if page.url == '/categories/' %} aria-current="page"{% endif %}>Categories</a>
+        <a href="{{ '/photography/' | relative_url }}"{% if page.url == '/photography/' %} aria-current="page"{% endif %}>Photography</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a><p>Life outside of work.</p></div>
+      <div class="footer-links"><a href="{{ '/journal/' | relative_url }}">Journal</a><a href="{{ '/about/' | relative_url }}">About</a><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></div>
+      <small>© {{ site.time | date: '%Y' }} {{ site.author | escape }}</small>
+    </div>
+  </footer>
+</body>
+</html>

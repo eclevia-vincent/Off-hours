@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="article shell">
+  <a class="text-link breadcrumb" href="{{ '/journal/' | relative_url }}">← All journal entries</a>
+  <header class="article-header">
+    <div class="card-meta"><a href="{{ '/categories/' | relative_url }}#{{ page.categories | first | slugify }}">{{ page.categories | first | escape }}</a><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.sample %}<span class="sample-label">Sample content</span>{% endif %}</div>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="deck">{{ page.summary | escape }}</p>
+  </header>
+  {% include photo.html photo=page.photo image=page.image alt=page.image_alt class="article-photo" %}
+  <div class="prose">
+    {% if page.sample %}<aside class="sample-note">This is a fictional example entry. Replace it with your own writing before sharing as a personal account.</aside>{% endif %}
+    {{ content }}
+  </div>
+  <div class="article-end"><a class="button secondary" href="{{ '/journal/' | relative_url }}">Back to journal</a></div>
+</article>
