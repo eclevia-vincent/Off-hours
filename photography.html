@@ -4,8 +4,9 @@ title: Photography
 permalink: /photography/
 ---
 <section class="shell page-section">
-  <div class="page-heading"><p class="eyebrow">Through the lens</p><h1>Quiet places.</h1><p class="deck">A small gallery of ordinary details and unfamiliar roads. These AI-generated sample images are not personal travel photographs.</p></div>
-  <div class="gallery-grid">
+  <div class="page-heading">
+  <h1>Photography</h1>
+</div>
     {% for image in site.data.gallery %}
     <figure class="gallery-item">
       <button class="gallery-button" type="button" data-src="{{ '/assets/images/' | append: image.photo | append: '.jpg' | relative_url }}" data-title="{{ image.title | escape }}" data-alt="{{ image.alt | escape }}" aria-label="Enlarge {{ image.title | escape }}">
