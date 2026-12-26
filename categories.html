@@ -1,0 +1,17 @@
+---
+layout: default
+title: Categories
+permalink: /categories/
+---
+<section class="shell page-section">
+  <div class="page-heading"><p class="eyebrow">Explore the journal</p><h1>Categories.</h1><p class="deck">Find entries by the subjects that interest you.</p></div>
+  <div class="topic-grid">{% assign groups = site.categories | sort %}{% for group in groups %}<a class="topic" href="#{{ group[0] | slugify }}"><span>{{ group[0] | escape }}</span><small>{{ group[1].size }} {% if group[1].size == 1 %}entry{% else %}entries{% endif %}</small><span aria-hidden="true">↓</span></a>{% endfor %}</div>
+  {% for group in groups %}
+  <section class="category-section" id="{{ group[0] | slugify }}">
+    <h2>{{ group[0] | escape }}</h2>
+    {% for post in group[1] %}
+    <a class="archive-row" href="{{ post.url | relative_url }}"><span>{{ post.title | escape }} {% if post.sample %}<small class="sample-label">Sample</small>{% endif %}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">↗</span></a>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</section>

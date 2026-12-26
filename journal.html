@@ -1,0 +1,12 @@
+---
+layout: default
+title: Journal
+permalink: /journal/
+---
+<section class="shell page-section">
+  <div class="page-heading"><p class="eyebrow">The journal</p><h1>Stories from the road.</h1><p class="deck">Personal essays, observations and weekend explorations. All current entries are examples to make this starter blog easy to customize.</p></div>
+  <div class="filter-bar"><label for="category-filter">Filter by category</label><select id="category-filter"><option value="all">All categories</option>{% for group in site.categories %}<option value="{{ group[0] | slugify }}">{{ group[0] | escape }}</option>{% endfor %}</select><span id="filter-count" role="status"></span></div>
+  <div class="post-grid journal-grid" id="journal-grid">
+    {% for post in site.posts %}<div class="filter-item" data-category="{{ post.categories | first | slugify }}">{% include post-card.html post=post %}</div>{% endfor %}
+  </div>
+</section>

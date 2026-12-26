@@ -1,0 +1,25 @@
+title: Off Hours
+description: A personal blog about life in Japan, motorcycle trips, photography, games and everything outside work.
+author: Your Name
+url: "" # Set to https://YOUR-USERNAME.github.io after publishing.
+baseurl: "" # For a project repo set to "/REPOSITORY-NAME". Keep empty for username.github.io.
+timezone: Asia/Tokyo
+markdown: kramdown
+permalink: /journal/:year/:month/:day/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      sample: true
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - POST-TEMPLATE.md
+  - vendor
+  - scripts
