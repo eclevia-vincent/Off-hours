@@ -16,8 +16,6 @@
       <a class="brand" href="{{ '/' | relative_url }}"><span>{{ site.title | escape }}</span></a>
       <nav aria-label="Main navigation">
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
-        <a href="{{ '/journal/' | relative_url }}"{% if page.url contains '/journal/' %} aria-current="page"{% endif %}>Journal</a>
-        <a href="{{ '/categories/' | relative_url }}"{% if page.url == '/categories/' %} aria-current="page"{% endif %}>Categories</a>
         <a href="{{ '/photography/' | relative_url }}"{% if page.url == '/photography/' %} aria-current="page"{% endif %}>Photography</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
       </nav>
