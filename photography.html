@@ -8,9 +8,11 @@ permalink: /photography/
   <h1>Photography</h1>
 </div>
     {% for image in site.data.gallery %}
+    {% assign fallback_path = '/assets/images/' | append: image.photo | append: '.jpg' %}
+    {% assign image_path = image.image | default: fallback_path %}
     <figure class="gallery-item">
-      <button class="gallery-button" type="button" data-src="{{ '/assets/images/' | append: image.photo | append: '.jpg' | relative_url }}" data-title="{{ image.title | escape }}" data-alt="{{ image.alt | escape }}" aria-label="Enlarge {{ image.title | escape }}">
-        {% include photo.html photo=image.photo alt=image.alt %}
+      <button class="gallery-button" type="button" data-src="{{ image_path | relative_url }}" data-title="{{ image.title | escape }}" data-alt="{{ image.alt | escape }}" aria-label="Enlarge {{ image.title | escape }}">
+        {% include photo.html image=image_path alt=image.alt %}
       </button>
       <figcaption><h2>{{ image.title | escape }}</h2><p>{{ image.caption | escape }}</p></figcaption>
     </figure>
